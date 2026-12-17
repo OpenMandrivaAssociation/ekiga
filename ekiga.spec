@@ -1,8 +1,5 @@
 %define opal_version 3.10.10
 
-%define kde_support 0
-%{?_kde_support: %{expand: %%global kde_support 1}}
-
 #define _disable_rebuild_configure 1
 
 Summary:	Voice and Video over IP software (H323 / SIP)
@@ -42,9 +39,6 @@ BuildRequires:	pkgconfig(opal) >= %{opal_version}
 Buildrequires:	pkgconfig(ptlib) >= 2.10.9
 BuildRequires:	pkgconfig(sigc++-2.0)
 BuildRequires:	pkgconfig(xv)
-%if %kde_support
-BuildRequires:	kdelibs4-devel
-%endif
 %rename		gnomemeeting
 
 Requires(post,postun):	scrollkeeper >= 0.3
@@ -62,15 +56,8 @@ It used to be called GnomeMeeting
 %autopatch -p1
 
 %build
-%if %kde_support
-QTDIR="/usr/lib/qt4" ; export QTDIR ; 
-PATH="/usr/lib/qt4/bin:$PATH" ; export PATH ; 
-%endif
 export CXX="%__cxx -std=gnu++11"
 %configure	\
-%if %kde_support
-	--enable-kde \
-%endif
 	--disable-schemas-install \
 	--enable-dbus \
 	--disable-gdu \
